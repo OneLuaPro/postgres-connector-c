@@ -22,7 +22,7 @@
 
 cmake_minimum_required(VERSION 3.15)
 project(postgres-connector-c
-  VERSION 18.6	# this is the corresponding Postgres version
+  VERSION 18.7	# this is the corresponding Postgres version
   LANGUAGES C)
 
 # Check for BUILDROOT path
@@ -131,6 +131,7 @@ include(FetchContent)
 FetchContent_Declare(
   postgres_source 
   URL "https://ftp.postgresql.org/pub/source/v${PROJECT_VERSION}/postgresql-${PROJECT_VERSION}.tar.gz"
+  URL_HASH SHA256=19c2dc7d8520e10532d082b43c36c4d2dcc6cd9e40506c6f598e7338f84bbde7
   DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 message(STATUS "Fetching postgresql-${PROJECT_VERSION}.tar.gz ...")
