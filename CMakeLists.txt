@@ -84,10 +84,16 @@ set(${PREFIX}HAVE_STRUCT_ADDRINFO 1)
 set(${PREFIX}HAVE_STRUCT_SOCKADDR_STORAGE 1)
 set(${PREFIX}HAVE_WINSOCK2_H 1)
 set(${PREFIX}HAVE_WS2TCPIP_H 1)
+# inet_pton() is part of ws2_32. Without it, libpq rejects certificates that
+# contain an IPv6 address (sslmode=verify-full).
+set(${PREFIX}HAVE_INET_PTON 1)
 set(${PREFIX}STDC_HEADERS 1)
 set(${PREFIX}USE_OPENSSL 1)
 set(${PREFIX}HAVE_LIBCRYPTO 1)
 set(${PREFIX}HAVE_LIBSSL 1)
+# LibreSSL has X509_get_signature_info(). Without it, the logon with a password
+# fails if the certificate of the server is signed with RSA-PSS.
+set(${PREFIX}HAVE_X509_GET_SIGNATURE_INFO 1)
 #set(${PREFIX}HAVE_LIBZSTD 1)
 #set(${PREFIX}USE_ZSTD 1)
 #set(${PREFIX}USE_LIBCURL 1)
